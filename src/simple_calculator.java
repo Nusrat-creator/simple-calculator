@@ -76,10 +76,6 @@ public class simple_calculator {
                 System.out.println("Invalid choice, try 1-6.");
         }
     }
-
-
-
-
     private int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -141,5 +137,8 @@ public class simple_calculator {
             return subtraction;
         }
     }
+
+
+
 
 }
