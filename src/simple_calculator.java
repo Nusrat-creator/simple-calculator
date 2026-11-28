@@ -39,7 +39,7 @@ public class simple_calculator {
         System.out.println("6. Exit");
         System.out.print("Enter your choice(numbers): ");
     }
-
+    
     public void handleMenuChoice(int choice) {
         switch (choice) {
             case 1:
