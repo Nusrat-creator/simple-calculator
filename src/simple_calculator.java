@@ -61,8 +61,10 @@ public class simple_calculator {
                 System.out.print("Done! your result of multiplying numbers is %f".formatted(reuslt_of_multiplication));
                 break;
             case 4:
-                System.out.println("Checking Visitors Count...");
-              //  Employee.checkVisitorsCount();
+                System.out.println("Dividing number...");
+                division_operator divisionOperator = new division_operator();
+                double result_of_dividing = divisionOperator.divide();
+                System.out.print("Done! your result of dividing numbers is %f".formatted(result_of_dividing));
                 break;
             case 5:
                 System.out.println("Managing Staff...");
@@ -158,5 +160,21 @@ public class simple_calculator {
         }
     }
 
-
+    public class division_operator{
+        public double divide(){
+            System.out.print("Please, enter how many numbers will you divide:");
+            int n_div = scanner.nextInt();
+            scanner.nextLine().trim();
+            double[] numbers_to_divide = new double[n_div];
+            int divider = 1;
+            for (int m = 0;m<numbers_to_divide.length;m++){
+                System.out.print("Please enter the %dth number :".formatted(m));
+                double num_mul = scanner.nextDouble();
+                scanner.nextLine().trim();
+                numbers_to_divide[m] = n_div;
+                divider*=numbers_to_divide[m];
+            }
+            return divider;
+        }
+    }
 }
