@@ -55,9 +55,10 @@ public class simple_calculator {
                 System.out.print("Done! your result of subtracting numbers is %f".formatted(result_of_subtraction));
                 break;
             case 3:
-                System.out.println("Greeting Guest...");
-             //   adderToGuest();
-             //   Guest.greetings();
+                System.out.println("Multiplying numbers...");
+                multiplication_operator multiplicationOperator = new multiplication_operator();
+                double reuslt_of_multiplication = multiplicationOperator.multiply();
+                System.out.print("Done! your result of multiplying numbers is %f".formatted(reuslt_of_multiplication));
                 break;
             case 4:
                 System.out.println("Checking Visitors Count...");
@@ -138,7 +139,23 @@ public class simple_calculator {
         }
     }
 
-
+    public class multiplication_operator{
+        public double multiply(){
+            System.out.print("Please, enter how many numbers will you multiply:");
+            int n_mul = scanner.nextInt();
+            scanner.nextLine().trim();
+            double[] numbers_to_multiply = new double[n_mul];
+            int multiplier = 1;
+            for (int k = 0;k<numbers_to_multiply.length;k++){
+                System.out.print("Please enter the %dth number :".formatted(k));
+                double num_mul = scanner.nextDouble();
+                scanner.nextLine().trim();
+                numbers_to_multiply[k] = num_mul;
+                multiplier*=numbers_to_multiply[k];
+            }
+            return multiplier;
+        }
+    }
 
 
 }
