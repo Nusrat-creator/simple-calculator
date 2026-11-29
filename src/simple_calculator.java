@@ -90,6 +90,7 @@ public class simple_calculator {
         }
     }
 
+
     private double readDouble(String prompt) {
         while (true) {
             System.out.print(prompt);
