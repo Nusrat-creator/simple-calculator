@@ -18,7 +18,7 @@ public class simple_calculator {
         while (true) {
             displayMenu();
             if (!scanner.hasNextInt()) {
-                System.out.println("Please enter a number (1-6).");
+                System.out.println("Please enter a number (1-7).");
                 scanner.nextLine();
                 continue;
             }
@@ -34,51 +34,68 @@ public class simple_calculator {
         System.out.println("2. Subtraction");
         System.out.println("3. Multiplication");
         System.out.println("4. Division");
-        System.out.println("4. Power");
-        System.out.println("5. Square root");
-        System.out.println("6. Exit");
+        System.out.println("5. Power");
+        System.out.println("6. Square root");
+        System.out.println("7. Exit");
         System.out.print("Enter your choice(numbers): ");
     }
-    
+
     public void handleMenuChoice(int choice) {
         switch (choice) {
+
             case 1:
                 System.out.println("Adding numbers...");
                 plus_operator adder = new plus_operator();
                 double result = adder.add();
-                System.out.print("Done! your result of adding numbers is %f".formatted(result));
+                System.out.println("Done! your result of adding numbers is %f".formatted(result));
                 break;
+
             case 2:
                 System.out.println("Subtracting numbers...");
                 minus_operator subtractor = new minus_operator();
                 double result_of_subtraction = subtractor.sub();
-                System.out.print("Done! your result of subtracting numbers is %f".formatted(result_of_subtraction));
+                System.out.println("Done! your result of subtracting numbers is %f".formatted(result_of_subtraction));
                 break;
+
             case 3:
                 System.out.println("Multiplying numbers...");
                 multiplication_operator multiplicationOperator = new multiplication_operator();
                 double reuslt_of_multiplication = multiplicationOperator.multiply();
-                System.out.print("Done! your result of multiplying numbers is %f".formatted(reuslt_of_multiplication));
+                System.out.println("Done! your result of multiplying numbers is %f".formatted(reuslt_of_multiplication));
                 break;
+
             case 4:
                 System.out.println("Dividing number...");
                 division_operator divisionOperator = new division_operator();
                 double result_of_dividing = divisionOperator.divide();
-                System.out.print("Done! your result of dividing numbers is %f".formatted(result_of_dividing));
+                System.out.println("Done! your result of dividing numbers is %f".formatted(result_of_dividing));
                 break;
+
             case 5:
-                System.out.println("Managing Staff...");
-             //   manageStaff();
+                System.out.println("Powering number...");
+                pow_operator powOperator = new pow_operator();
+                double result_of_powering = powOperator.pow();
+                System.out.println("Done! your result of power numbers is %f".formatted(result_of_powering));
                 break;
+
             case 6:
+                System.out.println("Square rooting...");
+                square_root_operator sqrt = new square_root_operator();
+                double result_of_sqrt = sqrt.square_root();
+                System.out.println("Done! this is your answer %f".formatted(result_of_sqrt));
+                break;
+
+            case 7:
                 System.out.println("Exiting...");
                 scanner.close();
                 System.exit(0);
                 break;
+
             default:
-                System.out.println("Invalid choice, try 1-6.");
+                System.out.println("Invalid choice, try 1-7.");
         }
     }
+
     private int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -91,7 +108,6 @@ public class simple_calculator {
             scanner.nextLine();
         }
     }
-
 
     private double readDouble(String prompt) {
         while (true) {
@@ -106,75 +122,128 @@ public class simple_calculator {
         }
     }
 
-    public class plus_operator{
-        public double add(){
-            System.out.print("Please enter that how many numbers will you add:");
-            int n_add = scanner.nextInt();
-            scanner.nextLine().trim();
+    public class plus_operator {
+        public double add() {
+            int n_add = readInt("Please enter that how many numbers will you add: ");
+            if (n_add <= 0) return 0;
+
             double[] numbers = new double[n_add];
-            int sum = 0;
-            for(int i = 0;i< numbers.length;i++){
-                System.out.print("Please,enter the %dth number:".formatted(i));
-                double num = scanner.nextDouble();
-                scanner.nextLine().trim();
+            double sum = 0;
+
+            for (int i = 0; i < numbers.length; i++) {
+                double num = readDouble("Please, enter the %dth number: ".formatted(i + 1));
                 numbers[i] = num;
-                sum+=numbers[i];
+                sum += numbers[i];
             }
             return sum;
         }
     }
 
-    public class minus_operator{
-        public double sub(){
-            System.out.print("Please, enter how many numbers will you subtract:");
-            int n_sub = scanner.nextInt();
-            scanner.nextLine().trim();
+    public class minus_operator {
+        public double sub() {
+            int n_sub = readInt("Please, enter how many numbers will you subtract: ");
+            if (n_sub <= 0) return 0;
+
             double[] numbers_to_subtract = new double[n_sub];
-            int subtraction = 0;
-            for (int j = 0;j<numbers_to_subtract.length;j++){
-                System.out.print("Please enter the %dth number :".formatted(j));
-                double num_sub = scanner.nextDouble();
-                scanner.nextLine().trim();
+
+            for (int j = 0; j < numbers_to_subtract.length; j++) {
+                double num_sub = readDouble("Please enter the %dth number: ".formatted(j + 1));
                 numbers_to_subtract[j] = num_sub;
-                subtraction-=numbers_to_subtract[j];
+            }
+
+            double subtraction = numbers_to_subtract[0];
+            for (int j = 1; j < numbers_to_subtract.length; j++) {
+                subtraction -= numbers_to_subtract[j];
             }
             return subtraction;
         }
     }
 
-    public class multiplication_operator{
-        public double multiply(){
-            System.out.print("Please, enter how many numbers will you multiply:");
-            int n_mul = scanner.nextInt();
-            scanner.nextLine().trim();
+    public class multiplication_operator {
+        public double multiply() {
+            int n_mul = readInt("Please, enter how many numbers will you multiply: ");
+            if (n_mul <= 0) return 0;
+
             double[] numbers_to_multiply = new double[n_mul];
-            int multiplier = 1;
-            for (int k = 0;k<numbers_to_multiply.length;k++){
-                System.out.print("Please enter the %dth number :".formatted(k));
-                double num_mul = scanner.nextDouble();
-                scanner.nextLine().trim();
+            double multiplier = 1;
+
+            for (int k = 0; k < numbers_to_multiply.length; k++) {
+                double num_mul = readDouble("Please enter the %dth number: ".formatted(k + 1));
                 numbers_to_multiply[k] = num_mul;
-                multiplier*=numbers_to_multiply[k];
+                multiplier *= numbers_to_multiply[k];
             }
             return multiplier;
         }
     }
 
-    public class division_operator{
-        public double divide(){
-            System.out.print("Please, enter how many numbers will you divide:");
-            int n_div = scanner.nextInt();
-            scanner.nextLine().trim();
+    public class division_operator {
+        public double divide() {
+            int n_div = readInt("Please, enter how many numbers will you divide: ");
+            if (n_div <= 0) return 0;
+
             double[] numbers_to_divide = new double[n_div];
-            int divider = 1;
-            for (int m = 0;m<numbers_to_divide.length;m++){
-                System.out.print("Please enter the %dth number :".formatted(m));
-                double num_mul = scanner.nextDouble();
-                scanner.nextLine().trim();
-                numbers_to_divide[m] = n_div;
-                divider*=numbers_to_divide[m];
+
+            for (int m = 0; m < numbers_to_divide.length; m++) {
+                double num_mul = readDouble("Please enter the %dth number: ".formatted(m + 1));
+                numbers_to_divide[m] = num_mul;
+            }
+
+            double divider = numbers_to_divide[0];
+            for (int m = 1; m < numbers_to_divide.length; m++) {
+                if (numbers_to_divide[m] == 0) {
+                    System.out.println("Cannot divide by zero.");
+                    return Double.NaN;
+                }
+                divider /= numbers_to_divide[m];
             }
             return divider;
+        }
+    }
+
+    public class pow_operator {
+        public double pow() {
+            double number_suppose_to_be_get_power_to = readDouble("Please, enter the number: ");
+            int number_of_power = readInt("Enter the number of power: ");
+
+            double base = 1.0;
+            boolean is_negative = number_of_power < 0;
+
+            if (is_negative) {
+                number_of_power = -number_of_power;
+            }
+
+            while (number_of_power > 0) {
+                base *= number_suppose_to_be_get_power_to;
+                number_of_power--;
+            }
+
+            if (is_negative) {
+                if (base == 0) {
+                    System.out.println("Cannot raise 0 to a negative power.");
+                    return Double.NaN;
+                }
+                return 1.0 / base;
+            }
+
+            return base;
+        }
+    }
+
+    public class square_root_operator {
+        public double square_root() {
+            double number_that_suppose_to_find_the_square = readDouble("Please enter the number: ");
+            int degree_of_radical = readInt("Please enter the degree of radical: ");
+
+            if (degree_of_radical == 0) {
+                System.out.println("Degree of radical cannot be zero.");
+                return Double.NaN;
+            }
+            if (number_that_suppose_to_find_the_square < 0 && degree_of_radical % 2 == 0) {
+                System.out.println("Cannot take an even root of a negative number.");
+                return Double.NaN;
+            }
+
+            return Math.pow(number_that_suppose_to_find_the_square, 1.0 / degree_of_radical);
         }
     }
 }
